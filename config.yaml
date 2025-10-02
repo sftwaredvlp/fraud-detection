@@ -1,0 +1,17 @@
+# Fraud Detection Pipeline Configuration
+# Minimal configuration for production deployment
+
+spark:
+  master: "spark://spark-master:7077"
+  app_name: "fraud-detection-pipeline"
+  
+data:
+  input_path: "/data/paysim.csv"
+  bronze_path: "/lake/bronze"
+  silver_path: "/lake/silver"
+  gold_path: "/lake/gold"
+
+processing:
+  partition_column: "step"
+  batch_size: 1000000
+  max_memory: "2g"
